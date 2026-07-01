@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leemah Enterprises — Clothing, Shoes & Bags</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,450;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --forest:#1D2A4E;
+    --forest-deep:#131C36;
+    --gold:#C9A24C;
+    --clay:#C2785F;
+    --paper:#EBE5D6;
+    --paper-2:#DFD6C0;
+    --ink:#211C16;
+    --ink-soft:#4B453B;
+    --line: rgba(33,28,22,0.14);
+    --line-dark: rgba(235,229,214,0.18);
+    --radius: 2px;
+    --ease: cubic-bezier(.16,.8,.28,1);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Manrope', sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  button{font-family:inherit; cursor:pointer;}
+
+  :focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+  }
+
+  .wrap{
+    max-width:1240px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.16em;
+    text-transform:uppercase;
+    color:var(--clay);
+  }
+  .eyebrow::before{
+    content:"";
+    width:14px;
+    height:1px;
+    background:var(--clay);
+    display:inline-block;
+  }
+
+  /* ---------- TAG MOTIF (signature element) ---------- */
+  .tag{
+    position:relative;
+    background:var(--paper);
+    border:1px solid var(--ink);
+    border-radius:3px 10px 10px 3px;
+    padding:10px 16px 10px 26px;
+  }
+  .tag::before{
+    content:"";
+    position:absolute;
+    left:10px;
+    top:50%;
+    transform:translateY(-50%);
+    width:6px;
+    height:6px;
+    border:1px solid var(--ink);
+    border-radius:50%;
+    background:var(--paper);
+  }
+  .tag-dark{
+    background:var(--forest);
+    border-color:var(--line-dark);
+    color:var(--paper);
+  }
+  .tag-dark::before{
+    background:var(--forest);
+    border-color:var(--line-dark);
+  }
+
+  /* ---------- NAV ---------- */
+  .topbar{
+    background:var(--forest-deep);
+    color:rgba(235,229,214,0.75);
+  }
+  .topbar .wrap{
+    display:flex;
+    justify-content:flex-end;
+    gap:24px;
+    padding:8px 32px;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:0.02em;
+  }
+  .topbar a{transition:color 0.2s;}
+  .topbar a:hover{color:var(--gold);}
+  @media(max-width:560px){
+    .topbar .wrap{justify-content:center; flex-wrap:wrap; gap:12px 20px;}
+  }
+
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(235,229,214,0.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    height:76px;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    font-weight:700;
+    letter-spacing:-0.01em;
+  }
+  .brand .swing{
+    width:20px;
+    height:20px;
+    border:1.5px solid var(--ink);
+    border-radius:2px 7px 7px 2px;
+    position:relative;
+    transform:rotate(-8deg);
+  }
+  .brand .swing::after{
+    content:"";
+    position:absolute;
+    left:4px; top:50%;
+    width:4px; height:4px;
+    border-radius:50%;
+    border:1.5px solid var(--ink);
+    transform:translateY(-50%);
+  }
+  .navlinks{
+    display:flex;
+    gap:36px;
+    font-size:14px;
+    font-weight:600;
+  }
+  .navlinks a{
+    position:relative;
+    padding-bottom:4px;
+  }
+  .navlinks a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:1px;
+    background:var(--ink);
+    transition:width 0.3s var(--ease);
+  }
+  .navlinks a:hover::after{width:100%;}
+  .navcta{
+    display:flex;
+    align-items:center;
+    gap:18px;
+  }
+  .cart-btn{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:none;
+    border:1px solid var(--ink);
+    border-radius:2px 8px 8px 2px;
+    padding:8px 14px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.04em;
+  }
+  .cart-btn:hover{background:var(--ink); color:var(--paper);}
+  .menu-toggle{display:none; background:none; border:none; font-size:22px;}
+
+  @media(max-width:860px){
+    .navlinks{display:none;}
+    .menu-toggle{display:block;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:var(--forest);
+    color:var(--paper);
+    padding:96px 0 0;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      radial-gradient(60% 50% at 85% 20%, rgba(201,162,76,0.18), transparent 60%),
+      radial-gradient(50% 40% at 10% 90%, rgba(194,120,95,0.16), transparent 60%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='70' height='70'%3E%3Ccircle cx='35' cy='35' r='24' fill='none' stroke='%23EBE5D6' stroke-width='1' stroke-opacity='0.06'/%3E%3Ccircle cx='35' cy='35' r='13' fill='none' stroke='%23EBE5D6' stroke-width='1' stroke-opacity='0.05'/%3E%3C/svg%3E");
+    background-size:cover, cover, 70px 70px;
+    pointer-events:none;
+  }
+  .hero-grid{
+    position:relative;
+    display:grid;
+    grid-template-columns:1.3fr 0.9fr;
+    gap:48px;
+    align-items:end;
+  }
+  .hero h1{
+    font-size:clamp(42px, 6.2vw, 84px);
+    line-height:0.98;
+    color:var(--paper);
+  }
+  .hero h1 em{
+    font-style:italic;
+    color:var(--gold);
+    font-weight:450;
+  }
+  .hero p{
+    font-size:17px;
+    line-height:1.6;
+    color:rgba(235,229,214,0.78);
+    max-width:40ch;
+    margin:22px 0 32px;
+  }
+  .hero-ctas{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:56px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 24px;
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    border-radius:2px 10px 10px 2px;
+    transition:transform 0.25s var(--ease), background 0.25s, color 0.25s;
+  }
+  .btn-primary{
+    background:var(--gold);
+    color:var(--forest-deep);
+  }
+  .btn-primary:hover{transform:translateY(-2px); background:#DDB864;}
+  .btn-ghost{
+    border:1px solid rgba(235,229,214,0.5);
+    color:var(--paper);
+  }
+  .btn-ghost:hover{border-color:var(--paper); transform:translateY(-2px);}
+
+  .hero-tag-float{
+    justify-self:end;
+    background:var(--paper);
+    color:var(--ink);
+    padding:20px 22px;
+    border-radius:3px 14px 14px 3px;
+    max-width:230px;
+    transform:rotate(3deg);
+    box-shadow:0 24px 50px rgba(0,0,0,0.35);
+    margin-bottom:70px;
+  }
+  .hero-tag-float .num{
+    font-family:'Fraunces', serif;
+    font-size:30px;
+    font-weight:600;
+  }
+  .hero-tag-float p{
+    color:var(--ink-soft);
+    font-size:13px;
+    margin:6px 0 0;
+    max-width:none;
+  }
+
+  /* marquee */
+  .marquee{
+    position:relative;
+    background:var(--gold);
+    color:var(--forest-deep);
+    overflow:hidden;
+    border-top:1px solid rgba(14,33,28,0.2);
+  }
+  .marquee-track{
+    display:flex;
+    width:max-content;
+    animation:scroll 26s linear infinite;
+  }
+  .marquee-track span{
+    display:flex;
+    align-items:center;
+    padding:14px 0;
+    font-size:13px;
+    font-weight:800;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    white-space:nowrap;
+  }
+  .marquee-track span::after{
+    content:"◆";
+    margin:0 28px;
+    font-size:9px;
+    opacity:0.6;
+  }
+  @keyframes scroll{
+    from{transform:translateX(0);}
+    to{transform:translateX(-50%);}
+  }
+
+  /* ---------- CATEGORY RAIL ---------- */
+  .rail{
+    padding:100px 0 80px;
+  }
+  .rail-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:48px;
+    flex-wrap:wrap;
+  }
+  .rail-head h2{
+    font-size:clamp(30px,4vw,46px);
+    margin-top:14px;
+  }
+  .rail-head p{
+    max-width:34ch;
+    color:var(--ink-soft);
+    font-size:15px;
+    line-height:1.6;
+  }
+  .cards{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:24px;
+  }
+  .card{
+    position:relative;
+    background:var(--forest);
+    color:var(--paper);
+    border-radius:4px 20px 4px 20px;
+    padding:26px;
+    min-height:360px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    overflow:hidden;
+    transition:transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .card:hover{transform:translateY(-6px); box-shadow:0 30px 50px -20px rgba(19,28,54,0.5);}
+  .swatch{
+    position:absolute;
+    inset:0;
+    opacity:0.9;
+  }
+  /* Adire oniko: tie-and-dye resist circles */
+  .swatch-clothing{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Ccircle cx='28' cy='28' r='20' fill='none' stroke='%23EBE5D6' stroke-width='1.5' stroke-opacity='0.4'/%3E%3Ccircle cx='28' cy='28' r='11' fill='none' stroke='%23EBE5D6' stroke-width='1.5' stroke-opacity='0.35'/%3E%3Ccircle cx='28' cy='28' r='3' fill='%23EBE5D6' fill-opacity='0.4'/%3E%3C/svg%3E");
+    background-size:56px 56px;
+  }
+  /* Adire alabere: stitch-resist zigzag lines */
+  .swatch-shoes{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 10 L10 0 L20 10 L30 0 L40 10' fill='none' stroke='%23EBE5D6' stroke-width='1.5' stroke-opacity='0.4' stroke-dasharray='2 3'/%3E%3Cpath d='M0 30 L10 20 L20 30 L30 20 L40 30' fill='none' stroke='%23EBE5D6' stroke-width='1.5' stroke-opacity='0.35' stroke-dasharray='2 3'/%3E%3C/svg%3E");
+    background-size:40px 40px;
+  }
+  /* Adire eleko: starch-stencil diamond grid */
+  .swatch-bags{
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Cpath d='M24 6 L30 24 L24 42 L18 24 Z' fill='none' stroke='%23EBE5D6' stroke-width='1.5' stroke-opacity='0.4'/%3E%3Cpath d='M6 24 L24 18 L42 24 L24 30 Z' fill='none' stroke='%23EBE5D6' stroke-width='1.5' stroke-opacity='0.3'/%3E%3C/svg%3E");
+    background-size:48px 48px;
+  }
+  .card-top, .card-bottom{position:relative; z-index:1;}
+  .card-top .tag{
+    font-size:12px;
+    font-weight:700;
+    background:var(--forest-deep);
+    border-color:var(--line-dark);
+    color:var(--paper);
+  }
+  .card-top .tag::before{background:var(--forest-deep); border-color:var(--line-dark);}
+  .card h3{
+    font-size:34px;
+    margin-top:120px;
+    color:var(--paper);
+  }
+  .card-bottom{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  .card-bottom .count{
+    font-size:13px;
+    color:rgba(235,229,214,0.65);
+    font-weight:600;
+  }
+  .card-arrow{
+    width:38px; height:38px;
+    border:1px solid var(--paper);
+    color:var(--paper);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:background 0.3s, transform 0.3s, color 0.3s;
+  }
+  .card:hover .card-arrow{background:var(--gold); border-color:var(--gold); color:var(--forest-deep); transform:rotate(45deg);}
+
+  @media(max-width:900px){
+    .cards{grid-template-columns:1fr;}
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-tag-float{justify-self:start; transform:rotate(-2deg);}
+  }
+
+  /* ---------- PRODUCT STRIP ---------- */
+  .strip-section{
+    background:var(--forest-deep);
+    color:var(--paper);
+    padding:90px 0;
+  }
+  .strip-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:40px;
+    flex-wrap:wrap;
+    gap:20px;
+  }
+  .strip-head h2{color:var(--paper); font-size:clamp(28px,3.6vw,40px); margin-top:14px;}
+  .scroller{
+    display:flex;
+    gap:20px;
+    overflow-x:auto;
+    padding-bottom:12px;
+    scrollbar-width:thin;
+  }
+  .scroller::-webkit-scrollbar{height:6px;}
+  .scroller::-webkit-scrollbar-thumb{background:var(--gold); border-radius:4px;}
+  .product{
+    flex:0 0 240px;
+    background:rgba(235,229,214,0.04);
+    border:1px solid var(--line-dark);
+    border-radius:4px 18px 4px 18px;
+    padding:18px;
+    transition:border-color 0.3s, transform 0.3s;
+  }
+  .product:hover{border-color:var(--gold); transform:translateY(-4px);}
+  .product-art{
+    height:170px;
+    border-radius:2px 12px 2px 12px;
+    margin-bottom:16px;
+  }
+  .art1{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%23EBE5D6' stroke-width='1' stroke-opacity='0.28'/%3E%3Ccircle cx='13' cy='13' r='2' fill='%23EBE5D6' fill-opacity='0.28'/%3E%3C/svg%3E"), linear-gradient(160deg,#2E4270,#131C36); background-size:26px 26px, cover;}
+  .art2{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%23EBE5D6' stroke-width='1' stroke-opacity='0.3'/%3E%3Ccircle cx='13' cy='13' r='2' fill='%23EBE5D6' fill-opacity='0.3'/%3E%3C/svg%3E"), linear-gradient(160deg,#C2785F,#7A4530); background-size:26px 26px, cover;}
+  .art3{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%231D2A4E' stroke-width='1' stroke-opacity='0.25'/%3E%3Ccircle cx='13' cy='13' r='2' fill='%231D2A4E' fill-opacity='0.25'/%3E%3C/svg%3E"), linear-gradient(160deg,#C9A24C,#7A5E22); background-size:26px 26px, cover;}
+  .art4{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%23EBE5D6' stroke-width='1' stroke-opacity='0.28'/%3E%3Ccircle cx='13' cy='13' r='2' fill='%23EBE5D6' fill-opacity='0.28'/%3E%3C/svg%3E"), linear-gradient(160deg,#3B5A6E,#141F38); background-size:26px 26px, cover;}
+  .art5{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%23EBE5D6' stroke-width='1' stroke-opacity='0.3'/%3E%3Ccircle cx='13' cy='13' r='2' fill='%23EBE5D6' fill-opacity='0.3'/%3E%3C/svg%3E"), linear-gradient(160deg,#A9836A,#4A2F1E); background-size:26px 26px, cover;}
+  .art6{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='13' cy='13' r='9' fill='none' stroke='%23EBE5D6' stroke-width='1' stroke-opacity='0.28'/%3E%3Ccircle cx='13' cy='13' r='2' fill='%23EBE5D6' fill-opacity='0.28'/%3E%3C/svg%3E"), linear-gradient(160deg,#2E4270,#0F1730); background-size:26px 26px, cover;}
+  .product h4{
+    font-family:'Fraunces', serif;
+    font-size:17px;
+    font-weight:600;
+    margin:0 0 6px;
+  }
+  .product .cat{
+    font-size:11px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--gold);
+    font-weight:700;
+  }
+  .price-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:14px;
+  }
+  .price-tag{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    font-weight:800;
+    font-size:14px;
+  }
+  .price-tag .hole{
+    width:6px; height:6px;
+    border:1px solid var(--gold);
+    border-radius:50%;
+  }
+
+  /* ---------- VALUES ---------- */
+  .values{
+    padding:90px 0;
+  }
+  .values-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+  }
+  .value-tag{
+    padding:28px 24px;
+  }
+  .value-tag h4{
+    font-family:'Fraunces', serif;
+    font-size:20px;
+    font-weight:600;
+    margin:14px 0 8px;
+  }
+  .value-tag p{
+    font-size:14px;
+    color:var(--ink-soft);
+    line-height:1.6;
+    margin:0;
+  }
+  @media(max-width:860px){.values-grid{grid-template-columns:1fr;}}
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    padding:40px 0 100px;
+  }
+  .about-grid{
+    display:grid;
+    grid-template-columns:0.8fr 1.2fr;
+    gap:60px;
+    align-items:center;
+    background:var(--paper-2);
+    border-radius:6px 30px 6px 30px;
+    padding:60px;
+  }
+  .about-visual{
+    aspect-ratio:4/5;
+    border-radius:4px 24px 4px 24px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cpath d='M45 12 L58 45 L45 78 L32 45 Z' fill='none' stroke='%23EBE5D6' stroke-width='1.5' stroke-opacity='0.3'/%3E%3Ccircle cx='45' cy='45' r='8' fill='none' stroke='%23C9A24C' stroke-width='1.5' stroke-opacity='0.55'/%3E%3C/svg%3E"),
+      linear-gradient(140deg, var(--clay), var(--forest) 60%, var(--forest-deep));
+    background-size:90px 90px, cover;
+    position:relative;
+  }
+  .about-visual::after{
+    content:"L";
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces', serif;
+    font-size:180px;
+    font-weight:300;
+    color:rgba(235,229,214,0.14);
+  }
+  .about h2{font-size:clamp(28px,3.4vw,38px); margin:14px 0 18px;}
+  .about p{
+    font-size:15px;
+    line-height:1.75;
+    color:var(--ink-soft);
+    margin:0 0 14px;
+  }
+  @media(max-width:900px){
+    .about-grid{grid-template-columns:1fr; padding:36px;}
+  }
+
+  /* ---------- NEWSLETTER ---------- */
+  .news{
+    background:var(--forest);
+    color:var(--paper);
+    padding:80px 0;
+    text-align:center;
+  }
+  .news h2{
+    font-size:clamp(28px,4vw,44px);
+    color:var(--paper);
+    max-width:16ch;
+    margin:16px auto 14px;
+  }
+  .news p{color:rgba(235,229,214,0.7); margin-bottom:32px;}
+  .news-form{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    max-width:440px;
+    margin:0 auto;
+    flex-wrap:wrap;
+  }
+  .news-form input{
+    flex:1;
+    min-width:200px;
+    padding:14px 18px;
+    border-radius:2px 10px 10px 2px;
+    border:1px solid rgba(235,229,214,0.35);
+    background:transparent;
+    color:var(--paper);
+    font-family:inherit;
+    font-size:14px;
+  }
+  .news-form input::placeholder{color:rgba(235,229,214,0.5);}
+  .news-note{
+    margin-top:14px;
+    font-size:12px;
+    color:rgba(235,229,214,0.5);
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--forest-deep);
+    color:rgba(235,229,214,0.7);
+    padding:64px 0 32px;
+  }
+  .foot-grid{
+    display:grid;
+    grid-template-columns:1.3fr 0.8fr 0.8fr 0.9fr 0.8fr;
+    gap:32px;
+    padding-bottom:40px;
+    border-bottom:1px solid var(--line-dark);
+  }
+  .foot-grid h5{
+    color:var(--paper);
+    font-size:12px;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    margin:0 0 16px;
+  }
+  .foot-grid ul{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; font-size:14px;}
+  .foot-grid a:hover{color:var(--gold);}
+  .foot-brand{font-family:'Fraunces', serif; color:var(--paper); font-size:20px; margin-bottom:12px;}
+  .foot-bottom{
+    display:flex;
+    justify-content:space-between;
+    padding-top:24px;
+    font-size:12px;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  @media(max-width:760px){
+    .foot-grid{grid-template-columns:1fr 1fr;}
+  }
+  @media(max-width:480px){
+    .foot-grid{grid-template-columns:1fr;}
+  }
+
+  /* scroll reveal */
+  .reveal{
+    opacity:0;
+    transform:translateY(24px);
+    transition:opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  }
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <a href="tel:+2348164478380">📞 0816 447 8380</a>
+    <a href="mailto:halimahyusuf447@email.com">✉ halimahyusuf447@email.com</a>
+  </div>
+</div>
+
+<header>
+  <nav class="wrap">
+    <a href="#top" class="brand"><span class="swing"></span>LEEMAH ENTERPRISES</a>
+    <div class="navlinks">
+      <a href="#rail">Clothing</a>
+      <a href="#rail">Shoes</a>
+      <a href="#rail">Bags</a>
+      <a href="#about">About</a>
+    </div>
+    <div class="navcta">
+      <button class="cart-btn" id="cartBtn">Cart · <span id="cartCount">0</span></button>
+      <button class="menu-toggle" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow" style="color:var(--gold)">Adire-Inspired, Handpicked</span>
+      <h1>DRESSED&nbsp;FOR<br>THE&nbsp;<em>DISTANCE</em><br>YOU'RE&nbsp;GOING</h1>
+      <p>Leemah Enterprises stitches together everyday clothing, shoes, and bags — built to keep pace with your week, not just your wardrobe.</p>
+      <div class="hero-ctas">
+        <a href="#rail" class="btn btn-primary">Shop New Arrivals →</a>
+        <a href="#about" class="btn btn-ghost">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-tag-float">
+      <div class="num">03</div>
+      <p>Categories under one roof, each one carrying a thread of indigo Adire pattern-work through the details.</p>
+    </div>
+  </div>
+</section>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <span>New Arrivals</span><span>Clothing</span><span>Shoes</span><span>Bags</span><span>Handpicked Quality</span>
+    <span>New Arrivals</span><span>Free Shipping Over ₦10,000</span><span>Clothing</span><span>Shoes</span><span>Bags</span><span>Handpicked Quality</span>
+  </div>
+</div>
+
+<section class="rail wrap" id="rail">
+  <div class="rail-head reveal">
+    <div>
+      <span class="eyebrow">The Rail</span>
+      <h2>Three racks.<br>One wardrobe.</h2>
+    </div>
+    <p>Every piece is chosen to mix and match — so what you buy in clothing works with what you already own in shoes and bags.</p>
+  </div>
+  <div class="cards">
+    <div class="card reveal">
+      <div class="swatch swatch-clothing"></div>
+      <div class="card-top"><span class="tag">Category 01</span></div>
+      <h3>Clothing</h3>
+      <div class="card-bottom">
+        
+        
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="swatch swatch-shoes"></div>
+      <div class="card-top"><span class="tag">Category 02</span></div>
+      <h3>Shoes</h3>
+      <div class="card-bottom">
+        
+        
+      </div>
+    </div>
+    <div class="card reveal">
+      <div class="swatch swatch-bags"></div>
+      <div class="card-top"><span class="tag">Category 03</span></div>
+      <h3>Bags</h3>
+      <div class="card-bottom">
+  
+        
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="strip-section">
+  <div class="wrap">
+    <div class="strip-head reveal">
+      <div>
+        <span class="eyebrow" style="color:var(--gold)">Fresh On The Rail</span>
+        <h2>This week's arrivals</h2>
+      </div>
+      <span class="tag tag-dark">Scroll for more →</span>
+    </div>
+    <div class="scroller">
+      <div class="product reveal">
+        <img src="Cloth 2.jpg"
+        <span class="cat">Clothing</span>
+        <h4>Field Overshirt</h4>
+        <div class="price-row">
+          
+          <span style="font-size:12px; color:rgba(235,229,214,0.5)">Olive</span>
+        </div>
+      </div>
+      <div class="product reveal">
+        <img src="Cloth 3.jpg"
+        <span class="cat">Shoes</span>
+        <h4>Trail Runner Low</h4>
+        <div class="price-row">
+        
+          <span style="font-size:12px; color:rgba(235,229,214,0.5)">Clay</span>
+        </div>
+      </div>
+      <div class="product reveal">
+        <img src="bag.jpg"
+        <span class="cat">Bags</span>
+        <h4>Weekender Tote</h4>
+        <div class="price-row">
+          
+          <span style="font-size:12px; color:rgba(235,229,214,0.5)">Brass</span>
+        </div>
+      </div>
+      <div class="product reveal">
+        <img src="Cloth 3.jpg"
+        <span class="cat">Clothing</span>
+        <h4>Structured Blazer</h4>
+        <div class="price-row">
+          
+          <span style="font-size:12px; color:rgba(235,229,214,0.5)">Moss</span>
+        </div>
+      </div>
+      <div class="product reveal">
+        <img src="shoe.jpg"
+        <span class="cat">Shoes</span>
+        <h4>Leather Chelsea</h4>
+        <div class="price-row">
+          
+          <span style="font-size:12px; color:rgba(235,229,214,0.5)">Tan</span>
+        </div>
+      </div>
+      <div class="product reveal">
+        <div class="product-art art6"></div>
+        <span class="cat">Bags</span>
+        <h4>Crossbody Satchel</h4>
+        <div class="price-row">
+          
+          <span style="font-size:12px; color:rgba(235,229,214,0.5)">Sage</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="values wrap">
+  <div class="values-grid">
+    <div class="tag value-tag reveal">
+      <span class="eyebrow">Shipping</span>
+      <h4>Free over ₦50,000</h4>
+      <p>Standard delivery arrives in 3–5 days, on us, once your cart clears ₦50,000.</p>
+    </div>
+    <div class="tag value-tag reveal">
+      <span class="eyebrow">Returns</span>
+      <h4>30 days, no questions</h4>
+      <p>Didn't work out? Send it back within 30 days for a full refund.</p>
+    </div>
+    <div class="tag value-tag reveal">
+      <span class="eyebrow">Sourcing</span>
+      <h4>Handpicked, small-batch</h4>
+      <p>We buy in small runs from makers we trust, so the racks stay interesting.</p>
+    </div>
+  </div>
+</section>
+
+<section class="about wrap" id="about">
+  <div class="about-grid reveal">
+    <div class="about-visual"></div>
+    <div>
+      <span class="eyebrow">About Leemah</span>
+      <h2>Built by people who were tired of choosing between the outfit, the shoes, or the bag.</h2>
+      <p>Leemah Enterprises started as a single rack of clothing and grew into a full wardrobe stop — clothing, shoes, and bags picked to actually work together, not just sit next to each other on a shelf.</p>
+      <p>The pattern-work you see across the site — the resist-dye circles, stitched zigzags, and stencilled diamonds — draws on Adire, the indigo tie-and-dye cloth tradition of southwestern Nigeria. It's stitched into our tags, our textures, and the small details on every piece we carry.</p>
+      <p>Every new drop is tested against one question: would we wear this out the door today? If the answer's yes, it makes the rail.</p>
+      <a href="#rail" class="btn btn-primary" style="margin-top:10px;">Browse the rail →</a>
+    </div>
+  </div>
+</section>
+
+<section class="news">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--gold); justify-content:center;">Stay On The List</span>
+    <h2>Get first access to new arrivals</h2>
+    <p>One email a week. New drops, restocks, and the occasional discount code.</p>
+    <form class="news-form" id="newsForm">
+      <input type="email" placeholder="you@email.com" required aria-label="Email address">
+      <button type="submit" class="btn btn-primary">Subscribe</button>
+    </form>
+    <p class="news-note" id="newsNote">No spam. Unsubscribe anytime.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand">Leemah Enterprises</div>
+        <p style="max-width:32ch; font-size:14px; line-height:1.6;">Clothing, shoes, and bags, chosen to go the distance together.</p>
+      </div>
+      <div>
+        <h5>Shop</h5>
+        <ul><li><a href="#rail">Clothing</a></li><li><a href="#rail">Shoes</a></li><li><a href="#rail">Bags</a></li></ul>
+      </div>
+      <div>
+        <h5>Company</h5>
+        <ul><li><a href="#about">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Contact</a></li></ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="tel:+2348164478380">0816 447 8380</a></li>
+          <li><a href="mailto:halimahyusuf447@email.com">halimahyusuf447@email.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Follow</h5>
+        <ul><li><a href="#">Instagram: Leemah Enterprises</a></li><li><a href="#">Pinterest</a></li><li><a href="#">TikTok</a></li></ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Leemah Enterprises. All rights reserved.</span>
+      <span>Privacy · Terms</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // cart demo interaction
+  let cartCount = 0;
+  const cartCountEl = document.getElementById('cartCount');
+  document.querySelectorAll('.product').forEach(card=>{
+    card.style.cursor = 'pointer';
+    card.addEventListener('click', ()=>{
+      cartCount++;
+      cartCountEl.textContent = cartCount;
+    });
+  });
+
+  // newsletter demo
+  const form = document.getElementById('newsForm');
+  const note = document.getElementById('newsNote');
+  form.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    note.textContent = "You're on the list. First drop lands in your inbox soon.";
+  });
+</script>
+
+</body>
+</html>
